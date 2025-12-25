@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Cartão</title>
+
+<style>
+body {
+  background:#0b0f14;
+  color:#00ffcc;
+  font-family: monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container {
+  width:380px;
+  background:#000;
+  border:2px solid #00ffcc;
+  padding:20px;
+}
+
+h2 {
+  text-align:center;
+  margin-top:0;
+}
+
+h3 {
+  text-align:center;
+  margin-top:0;
+}
+
+input, select, button {
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+  background:#000;
+  border:1px solid #00ffcc;
+  color:#00ffcc;
+  font-family: monospace;
+}
+
+button:hover {
+  background:#00ffcc;
+  color:#000;
+  cursor:pointer;
+}
+
+.status {
+  margin-top:15px;
+  min-height:20px;
+}
+
+.codigo {
+  margin-top:15px;
+  padding:10px;
+  border:1px dashed #00ffcc;
+  display:none;
+}
+
+.barcode {
+  margin-top:6px;
+  font-size:12px;
+  color:#aaa;
+  word-break:break-all;
+}
+
+.loading::after {
+  content:'';
+  animation:dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0% { content:''; }
+  33% { content:'.'; }
+  66% { content:'..'; }
+  100% { content:'...'; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>REGISTRO DE ACESSO</h2>
+
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="number" id="idade" placeholder="Idade">
+  <input type="text" id="id" placeholder="ID">
+
+  <select id="nivel">
+    <option value="">Hierarquia</option>
+    <option>NOVATO</option>
+    <option>MEMBRO</option>
+    <option>ANCIÃO</option>
+    <option>LÍDER</option>
+  </select>
+
+  <button onclick="verificar()">PROCESSAR</button>
+
+  <div class="status" id="status"></div>
+
+  <div class="codigo" id="codigoBox">
+    <strong>CÓDIGO DO CARTÃO:</strong>
+    <div id="codigo"></div>
+    <div class="barcode" id="barcode"></div>
+  </div>
+  <br>
+  <hr>
+  <br>
+  <h3>Lembre-se! Isso foi feito para um jogo! Não é um verificador real!</h3>
+</div>
+
+<script>
+const registroCorreto = {
+  nome: "JEFFERSONPVP",
+  idade: "15",
+  id: "USR-0420",
+  nivel: "LÍDER",
+  codigo: "OMEGA-999",
+  barcode: "//..//./.././/./..//./././/./././//"
+};
+
+function verificar() {
+  const nome = document.getElementById("nome").value.trim().toUpperCase();
+  const idade = document.getElementById("idade").value;
+  const id = document.getElementById("id").value.trim().toUpperCase();
+  const nivel = document.getElementById("nivel").value;
+
+  const status = document.getElementById("status");
+  const codigoBox = document.getElementById("codigoBox");
+
+  codigoBox.style.display = "none";
+  status.textContent = "Verificando";
+  status.className = "status loading";
+  status.style.color = "#00ffcc";
+
+  setTimeout(() => {
+    status.className = "status";
+
+    if (
+      nome === registroCorreto.nome &&
+      idade === registroCorreto.idade &&
+      id === registroCorreto.id &&
+      nivel === registroCorreto.nivel
+    ) {
+      status.textContent = "✔ REGISTRO CONFIRMADO";
+      status.style.color = "#00ff00";
+
+      document.getElementById("codigo").textContent =
+        registroCorreto.codigo;
+
+      document.getElementById("barcode").textContent =
+        registroCorreto.barcode;
+
+      codigoBox.style.display = "block";
+    } else {
+      status.textContent = "✖ DADOS INCOMPATÍVEIS";
+      status.style.color = "#ff4444";
+    }
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
